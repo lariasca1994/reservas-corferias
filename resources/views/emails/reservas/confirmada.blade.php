@@ -2,6 +2,8 @@
 
 @section('titulo', 'Tu reserva está confirmada')
 
+@section('previa', 'Tu reserva está confirmada. Aquí tienes tu código QR de acceso.')
+
 @section('contenido')
     <p style="margin:0 0 18px; font-size:15px; line-height:23px;">
         Hola {{ $reserva->nombre_contacto }},

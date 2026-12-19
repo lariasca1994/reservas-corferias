@@ -2,6 +2,8 @@
 
 @section('titulo', 'Recibimos tu solicitud')
 
+@section('previa', 'Tu solicitud quedó registrada y está pendiente de confirmación.')
+
 @section('contenido')
     <p style="margin:0 0 18px; font-size:15px; line-height:23px;">
         Hola {{ $reserva->nombre_contacto }},
