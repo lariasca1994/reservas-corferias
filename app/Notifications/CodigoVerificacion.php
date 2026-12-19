@@ -23,12 +23,12 @@ class CodigoVerificacion extends Notification
             ->subject('Tu código de acceso · '.config('app.nombre_publico'))
             ->greeting('Hola '.$notifiable->name.',')
             ->markdown('notificaciones.codigo', [
-                'titulo' => 'Tu código de verificación',
-                'intro' => 'Tu código de verificación de '.config('app.nombre_publico').' es:',
-                'codigo' => $this->codigo,
+                'titulo'  => 'Tu código de verificación',
+                'intro'   => 'Tu código de verificación de '.config('app.nombre_publico').' es:',
+                'codigo'  => $this->codigo,
                 'minutos' => $this->minutos,
-                'extra' => '',
-                'aviso' => 'Si no intentaste ingresar, cambia tu contraseña.',
+                'extra'   => '',
+                'aviso'   => 'Si no intentaste ingresar, cambia tu contraseña.',
             ])
             ->salutation(config('app.nombre_publico'));
     }

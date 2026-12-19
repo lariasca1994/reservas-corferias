@@ -25,12 +25,12 @@ class CodigoRecuperacion extends Notification
             ->subject('Recupera tu acceso · '.config('app.nombre_publico'))
             ->greeting('Hola '.$notifiable->name.',')
             ->markdown('notificaciones.codigo', [
-                'titulo' => 'Recupera el acceso a tu cuenta',
-                'intro' => 'Pediste ingresar sin tu app autenticadora. Tu código de recuperación es:',
-                'codigo' => $this->codigo,
+                'titulo'  => 'Recupera el acceso a tu cuenta',
+                'intro'   => 'Pediste ingresar sin tu app autenticadora. Tu código de recuperación es:',
+                'codigo'  => $this->codigo,
                 'minutos' => $this->minutos,
-                'extra' => 'Después deberás configurar tu app autenticadora nueva.',
-                'aviso' => 'Si no fuiste tú, cambia tu contraseña: alguien la conoce.',
+                'extra'   => 'Después deberás configurar tu app autenticadora nueva.',
+                'aviso'   => 'Si no fuiste tú, cambia tu contraseña: alguien la conoce.',
             ])
             ->salutation(config('app.nombre_publico'));
     }
