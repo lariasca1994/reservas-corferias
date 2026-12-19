@@ -2,6 +2,8 @@
 
 @section('titulo', 'Reserva cancelada')
 
+@section('previa', 'Tu reserva fue cancelada.')
+
 @section('contenido')
     <p style="margin:0 0 18px; font-size:15px; line-height:23px;">
         Hola {{ $reserva->nombre_contacto }},
