@@ -12,8 +12,18 @@
 (function () {
     'use strict';
 
-    const datos = window.datosReserva;
-    if (!datos) return;
+    // Los datos llegan en un bloque JSON de la plantilla (no en una variable
+    // global): la CSP no permite scripts en linea y aquel bloque se bloqueaba,
+    // asi que el aviso de cruce y el costo nunca aparecian.
+    const fuente = document.getElementById('datos-reserva');
+    if (!fuente) return;
+    let datos;
+    try {
+        datos = JSON.parse(fuente.textContent);
+    } catch (e) {
+        return;
+    }
+    if (!datos || !Array.isArray(datos.ocupados)) return;
 
     const inicio  = document.getElementById('fecha_inicio');
     const fin     = document.getElementById('fecha_fin');

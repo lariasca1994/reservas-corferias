@@ -110,6 +110,38 @@ class SeguridadTest extends TestCase
             ->assertSee('name="_token"', false);
     }
 
+    // ──────────────────────── scripts en línea ─────────────────────
+
+    #[Test]
+    public function las_paginas_no_traen_scripts_en_linea_que_la_csp_bloquearia(): void
+    {
+        // La CSP no permite 'unsafe-inline' en scripts: cualquier <script> sin
+        // src (salvo bloques de datos JSON) el navegador lo ignora en silencio.
+        $escenario = Escenario::factory()->create();
+
+        foreach ([route('inicio'), route('reservas.create', $escenario)] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('/<script\b([^>]*)>/i', $html, $etiquetas);
+
+            foreach ($etiquetas[1] as $atributos) {
+                $this->assertTrue(
+                    str_contains($atributos, 'src=') || str_contains($atributos, 'application/json'),
+                    "Script en linea en {$url}: <script{$atributos}>"
+                );
+            }
+        }
+    }
+
+    #[Test]
+    public function el_formulario_de_reserva_publica_los_rangos_ocupados_como_json(): void
+    {
+        $escenario = Escenario::factory()->create();
+
+        $this->get(route('reservas.create', $escenario))
+            ->assertSee('<script type="application/json" id="datos-reserva">', false)
+            ->assertSee('"ocupados":[]', false);
+    }
+
     // ───────────────────────── suscripciones ───────────────────────
 
     #[Test]

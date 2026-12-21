@@ -42,7 +42,7 @@ class CabecerasSeguridad
             "default-src 'self'",
             "script-src 'self' https://cdn.jsdelivr.net https://unpkg.com",
             "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
-            "img-src 'self' data: https://*.tile.openstreetmap.org",
+            "img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com",
             "font-src 'self' https://cdn.jsdelivr.net",
             "connect-src 'self'",
             "frame-ancestors 'self'",

@@ -112,12 +112,8 @@
 @endsection
 
 @push('scripts')
-    {{-- Los datos van primero: reserva.js los lee al ejecutarse. --}}
-    <script>
-        window.datosReserva = {
-            ocupados:  @json($ocupados),
-            precioDia: {{ (float) $escenario->precio_dia }},
-        };
-    </script>
+    {{-- Los datos viajan como JSON no ejecutable: la CSP bloquea los scripts
+         en linea, pero no este bloque, que reserva.js lee y parsea. --}}
+    <script type="application/json" id="datos-reserva">@json(['ocupados' => $ocupados, 'precioDia' => (float) $escenario->precio_dia])</script>
     <script src="{{ asset('js/reserva.js') }}"></script>
 @endpush
