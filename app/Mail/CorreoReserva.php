@@ -25,8 +25,11 @@ abstract class CorreoReserva extends Mailable implements ShouldQueue
 
     public int $tries = 3;
 
+    // Sin readonly: SerializesModels la vuelve a asignar al sacar el correo de
+    // la cola desde la clase hija, y PHP solo deja inicializar una propiedad
+    // readonly desde la clase que la declara (fallaba el envio real).
     public function __construct(
-        public readonly Reserva $reserva,
+        public Reserva $reserva,
     ) {}
 
     abstract protected function asuntoDelCorreo(): string;
