@@ -126,4 +126,24 @@ class NotificacionReservaTest extends TestCase
         // Lo que se verifica es que nunca lance excepcion.
         $this->assertTrue($png === null || str_starts_with($png, "\x89PNG"));
     }
+
+    /**
+     * Mail::fake() no serializa el correo, pero el envio real si (tambien con
+     * QUEUE_CONNECTION=sync): en produccion los tres correos fallaban al
+     * reconstruirse ("Cannot initialize readonly property"). Aqui se hace el
+     * mismo viaje de ida y vuelta que la cola y se arma el mensaje completo.
+     */
+    #[Test]
+    public function los_correos_de_reserva_sobreviven_a_la_cola(): void
+    {
+        $reserva = Reserva::factory()->for($this->escenario)->pendiente()->create();
+
+        foreach ([ReservaRegistrada::class, ReservaConfirmada::class, ReservaCancelada::class] as $clase) {
+            $correo = unserialize(serialize(new $clase($reserva)));
+
+            $this->assertTrue($correo->reserva->is($reserva), $clase);
+            $this->assertNotSame('', $correo->render(), $clase);
+            $this->assertStringContainsString($reserva->codigo, $correo->envelope()->subject, $clase);
+        }
+    }
 }
